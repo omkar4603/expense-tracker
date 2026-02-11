@@ -1,0 +1,15 @@
+<h2>Dashboard</h2>
+<p>Total Income: {{ income }}</p>
+<p>Total Expense: {{ expense }}</p>
+<p>Balance: {{ balance }}</p>
+
+<a href="{% url 'add_transaction' %}">Add Transaction</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+<ul>
+{% for t in transactions %}
+  <li>{{ t.type }} - {{ t.category }} - {{ t.amount }}
+      <a href="{% url 'delete_transaction' t.id %}">Delete</a>
+  </li>
+{% endfor %}
+</ul>
